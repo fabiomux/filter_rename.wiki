@@ -1,22 +1,21 @@
 # Welcome to the filter_rename wiki!
 FilterRename is a bulk renaming tool, based on the concept of _filters_ as small operations
-to perform over parts of the full filename logically organized in _targets_.
+to perform over sections of the full filename logically organized in _targets_.
 
-The main purpose was to create a CLI tool to rename files without missing any GUI file manager
-and be able to manipulate a wide range of data that a filename can include with ease.
+The main purpose was to create a CLI tool to rename files without missing any GUI application
+and be able to manipulate a wide range of data smoothly.
 
 ## What filters are
-The idea came from photographic applications, where applying a bunch of mini operations
-in cascade, we adapt or adjust the original file step by step to create the final result.
+The idea came from photographic applications which make use of filters as mini operations
+in cascade to achieve the final result.
 
 As we need to rotate, crop, adjust the color curve of our RAW file, we might want to move
-words, delete them, replace a certain string, apply a counter and increase it...
+words, delete them, replace a certain string, apply a counter, and increase it...
 
-Many of these small operations are available and for those thinking that a set of these
-operations might be good candidates to create a new filter, _macros_ are there for that.
+Many of these small operations are available and can be collected into groups called _macros_.
 
 ### Filters in action
-There are three groups of filters:
+There are three kinds of filters:
 1. *Regular expression* oriented: they allow to manipulate the selected target with the help
    of regular expressions to grab the wanted portion and supporting also the capturing groups;
 2. *Words* oriented: the string is considered a list of words separated by a configurable char 
@@ -49,8 +48,8 @@ To obtain:
     Christmas Vacations 2019-12-25 #04.jpg
 
 ## The role of targets
-Targets help to better handle the filename string, but in other formats like mp3, pdf, and jpeg we can
-take advantage of their tags in read/write mode and consider them as targets too.
+Targets help to better handle the filename string, but in other formats like _mp3_, _pdf_, and _jpeg_ we can
+take advantage of their tags in read or write mode (mp3 only) and consider them as targets too.
 
 For each file we can get the list of targets available using the command *--targets*, switch to them with
 the filter *--select* and overwrite its content with several other filters.
