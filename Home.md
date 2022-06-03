@@ -56,7 +56,7 @@ Beside them there are filters which act with a different logic, here some exampl
    delmited by `<` and `>` with their respective targets;
 - *select <TARGET>* makes one of the available target the current target where apply the next filters;
 - *set <TEXT>,[<TARGET>]* fills the current or the optional TARGET with TEXT;
-- *spacify <CHAR> replace the CHAR with a space
+- *spacify <CHAR>* replace the CHAR with a space
 - *trim* removes trailing spaces.
 
 ## The role of targets
@@ -104,12 +104,11 @@ What the list of filters did is explained here below:
 4. delete the first word
 5. prepend the current target string with "Christmas Vactions "
 6. rewrite the current target using the template "<name> #<count>"
-  (the placeholders will be replaced by their respective values)
-7. format the last number as two digits number, prepending zero as
-  needed.
+   (the placeholders will be replaced by their respective values)
+7. format the last number as two digits number, prepending as much zeroes
+   as needed.
 
-Here below how the filename evolved with every step:
-0. image_20191224081015.jpg
+Here below how the filename `image_20191224081015.jpg` evolved with every step:
 1. image_20191224.jpg
 2. image_2019-12-24.jpg
 3. image 2019-12-24.jpg
