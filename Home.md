@@ -30,19 +30,21 @@ There are three basic filters, and the difference is in the way they accept the 
 which is used to *filter* the portion of text that will be altered by the function behind the filter
 itself and, when requested, by the second argument provided:
 
-*Regular expression*
-: the first parameter is considered a regular expression as intended by the Ruby interpreter, where
-  needed also capturing groups are supported.
+<dl>
+<dt>Regular expression</dt>
+<dd>the first parameter is considered a regular expression as intended by the Ruby interpreter, where
+  needed also capturing groups are supported.</dd>
   
-*Word*
-: the full string is considered a list of words separated by a configurable char (default is space ` `)
+<dt>Word</dt>
+<dd>the full string is considered a list of words separated by a configurable char (default is space ` `)
   and 1-based indexed. A word might contain also a single dash character separated by space by the other
-  words.
+  words.</dd>
 
-*Number*
-: consecutive digits form numbers which are 1-based indexed depending on their position in the string.
+<dt>Number</dt>
+<dd>consecutive digits form numbers which are 1-based indexed depending on their position in the string.
   Remember that only numbers are considered in that index, so in a string of `5` words where the last
-  is a number, the position of that number is still `1`.
+  is a number, the position of that number is still `1`.</dd>
+</dl>
 
 The *word* and *number* indexes allow also:
 - intervals (using a couple of dots `..` as separator)
@@ -50,13 +52,13 @@ The *word* and *number* indexes allow also:
 - negative indexes starting from the end to start (`-1`, `-2`, `-3`, ...)
 
 Beside them there are filters which act with a different logic, here some examples:
-- *prepend <TEXT>* which prepends the *TEXT* to the current target;
-- *prepend-from <TARGET>* which is a shortcut for "template <TARGET><CURRENT-TARGET>";
-- *template <STRING>* which overwrite completely the current target with *STRING* replacing the placeholders,
+- *prepend &lt;TEXT&gt;* which prepends the *TEXT* to the current target;
+- *prepend-from &lt;TARGET&gt;* which is a shortcut for "template &lt;TARGET&gt;&lt;CURRENT-TARGET&gt;";
+- *template &lt;STRING&gt;* which overwrite completely the current target with *STRING* replacing the placeholders,
    delmited by `<` and `>` with their respective targets;
-- *select <TARGET>* makes one of the available target the current target where apply the next filters;
-- *set <TEXT>,[<TARGET>]* fills the current or the optional TARGET with TEXT;
-- *spacify <CHAR>* replace the CHAR with a space
+- *select &lt;TARGET&gt;* makes one of the available target the current target where apply the next filters;
+- *set &lt;TEXT&gt;,[&lt;TARGET&gt;]* fills the current or the optional TARGET with TEXT;
+- *spacify &lt;CHAR&gt;* replace the CHAR with a space
 - *trim* removes trailing spaces.
 
 ## The role of targets
@@ -103,7 +105,7 @@ What the list of filters did is explained here below:
 3. transform the underscore `_` in space ` `
 4. delete the first word
 5. prepend the current target string with "Christmas Vactions "
-6. rewrite the current target using the template "<name> #<count>"
+6. rewrite the current target using the template "&lt;name&gt; #&lt;count&gt;"
    (the placeholders will be replaced by their respective values)
 7. format the last number as two digits number, prepending as much zeroes
    as needed.
@@ -117,5 +119,58 @@ Here below how the filename `image_20191224081015.jpg` evolved with every step:
 6. Christmas Vacations 2019-12-24 #1.jpg
 7. Christmas Vacations 2019-12-24 #01.jpg
 
+## Operations
 
+Operations are the commands that achieve the related tasks, only three of them are involved in the
+file renaming, the others just display the different configurations that filter_rename uses to
+implement the process.
 
+A full list of them might be helpful to understand how to correctly apply the several options.
+
+### Renaming operations
+
+<dl>
+<dt>preview (-p)</dt>
+<dd>This is the basic operation executed by default, it only display the differences after the filters have
+  been applied using the green and red colors to hilight them.</dd>
+
+<dt>dry-run (-d)</dt>
+<dd>This goes a step ahead simulating the renaming process and a symbol in the starting column quickly
+  resume when:
+  - the renaming raises some error because of a filename conflict `[E]`;
+  - didn't affected the file in any way `[X]`;
+  - all the filter are succesfully applied and the file will be renamed without errors `[V]`.</dd>
+
+<dt>apply</dt>
+<dd>This is the operation that performs the real renaming, in case of a conflict the file is simply skipped
+  and an hash code for each file is printed to understand, wether or not, these files are identical.</dd>
+</dl>
+
+### Settings operations
+
+<dl>
+<dt>globals</dt>
+<dd>Display the global settings which can be overriden using the *global* option, for example to change the
+*counter* length: `--global "counter_length:5"` </dd>
+
+<dt>configs</dt>
+<dd>These settings are involved inside the filters and can be overriden with the *config* filter, for example
+to apply the next filter only to files starting with `a`: `--config grep:a.*` </dd>
+
+<dt>words</dt>
+<dd>This works like a dictionary of words collected under groups and subgroups; groups represent the main domain,
+and inside the same group, words can be *translated* from a subgroup to another, a subgroup might be a language
+or simply a different logical partition.</dd>
+
+<dt>macros</dt>
+<dd>Macros are collections of filters that provides the same transformation recall by the macro name, this operation
+display only the full list.</dd>
+
+<dt>show-macro *MACRO*</dt>
+<dd>This operation goes in details displaying the list of instructions of a single macro.</dd>
+
+</dl>
+
+### Filter's list
+
+TODO
