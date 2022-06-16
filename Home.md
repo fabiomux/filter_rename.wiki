@@ -201,7 +201,7 @@ itself:
 
 <dt>--append-as-word-to TEXT,TARGET</dt>
 <dd>Append the TEXT to TARGET as a word
-```
+<code>
 input: images/image 20191224081015.jpeg
 
 filter params:
@@ -209,13 +209,12 @@ filter params:
   TARGET: folder
 
 output: images summer/image 20191224081015.jpeg
-```
-
+</code>
 </dd>
 
 <dt>--append-word-from NTH,TARGET</dt>
 <dd>Append the NTH word from TARGET to the current target
-```
+<code>
 input: summer images/image 20191224081015.jpeg
 
 filter params:
@@ -223,12 +222,12 @@ filter params:
   TARGET: folder
 
 output: summer/image 20191224081015 summer.jpeg
-```
+</code>
 </dd>
 
 <dt>--append-word-to NTH,TARGET</dt>
 <dd>Append the NTH word from the current target to the destination TARGET
-```
+<code>
 input: summer/image 20191224081015.jpeg
 
 filter params:
@@ -236,12 +235,12 @@ filter params:
   TARGET: folder
 
 output: summer image/image 20191224081015.jpeg
-```
+</code>
 </dd>
 
 <dt>--append-to-word NTH,TEXT</dt>
 <dd>Append the given TEXT to the NTH word in the current target
-```
+<code>
 input: summer/image 20191224081015.jpeg
 
 filter params:
@@ -249,30 +248,30 @@ filter params:
   TEXT: -outdoor
 
 output: summer/image-outdoor 20191224081015.jpeg
-```
+</code>
 </dd>
 
 <dt>--capitalize</dt>
 <dd>Capitalize each word in the current target
-```
+<code>
 input: Summer/IMAGE AQUAPARK 20191224081015.jpeg
 
 filter params:
 
 output: Summer/Image Aquapark 20191224081015.jpeg
-```
+</code>
 </dd>
 
 <dt>--capitalize-word NTH</dt>
 <dd>Capitalize the NTH word in the current target
-```
+<code>
 input: summer/image aquapark 20191224081015.jpeg
 
 filter params:
   NTH: 2
 
 output: summer/image Aquapark 20191224081015.jpeg
-```
+</code>
 </dd>
 
 <dt>--copy-word NTH1,NTH2</dt>
