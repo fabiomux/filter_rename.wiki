@@ -202,14 +202,13 @@ itself:
 <dt>--append-as-word-to TEXT,TARGET</dt>
 <dd>Append the TEXT to TARGET as a word
 
-```
-input: images/image 20191224081015.jpeg
 
-filter params:
-  TEXT: summer
-  TARGET: folder
-
-output: images summer/image 20191224081015.jpeg
+    input: images/image 20191224081015.jpeg
+    
+    filter params:
+      TEXT: summer
+      TARGET: folder
+    output: images summer/image 20191224081015.jpeg
 </dd>
 
 <dt>--append-word-from NTH,TARGET</dt>
