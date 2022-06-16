@@ -4,7 +4,7 @@ FilterRename is a bulk renaming tool, based on the concept of _filters_ as small
 to perform over a selected section of the filename or its metadata, these sections are called
 _targets_.
 
-The main purpose is to create a command line tool to rename files without missing any similar
+The main purpose is to create a command-line tool to rename files without missing any similar
 application offering a graphical interface which usually is way more comfortable to use to
 rename files but not enough to be run in a shell.
 
@@ -22,13 +22,13 @@ transform the filename, not less not more than we would do manually for each fil
 
 Once we get a satisfying setup we can collect them into groups called _macros_, which exist
 in the local configuration file, some of them are already defined in the global config file
-to be used as example.
+to be used as an example.
 
 ### Filters in action
 
 There are three basic filters, and the difference is in the way they accept the first parameter
-which is used to *filter* the portion of text that will be altered by the function behind the filter
-itself and, when requested, by the second argument provided:
+used to *filter* the portion of text that will be altered by the filter itself and, when requested,
+by the second argument provided:
 
 <dl>
 <dt>Regular expression</dt>
@@ -46,15 +46,15 @@ itself and, when requested, by the second argument provided:
   is a number, the position of that number is still `1`.</dd>
 
 <dt>Occurrence</dt>
-<dd>Similar to the Regular Expression filters with the only difference that this time the occurrences are
-counted one by one and altered taking their position in account. Think to this also to a generalization
+<dd>Similar to the Regular Expression filters with the only difference is that this time the occurrences are
+counted one by one and altered taking their position into account. Think of this also as a generalization
 of the Number filters, where strings are the chunk of text to search.</dd>
 </dl>
 
 The *word*, *number* and *occurrence* indexes allow also:
 - intervals (using a couple of dots `..` as separator)
 - list of items (using a colon `:` as separator)
-- negative indexes starting from the end to start (`-1`, `-2`, `-3`, ...)
+- negative indexes starting from the end to the start (`-1`, `-2`, `-3`, ...)
 
 Beside them there are filters which act with a different logic, here some examples:
 - *prepend &lt;TEXT&gt;* which prepends the *TEXT* to the current target;
@@ -74,11 +74,11 @@ time to easy recall themselves inside a *template* filter string.
 The default target is *name*, until another target hasn't been selected with the *select* instruction,
 all the filters will be applied to that target.
 
-Files with a particular format, like _mp3_, _pdf_, and _jpeg_, introduces more targets due to their metadata.
-Some of these metadata can also be overwrite (id3 tags in the *mp3* files) other can only be used in readonly
+Files with a particular format, like _mp3_, _pdf_, and _jpeg_, introduce more targets due to their metadata.
+Some of these metadata can also be overwritten (id3 tags in the *mp3* files) others can only be used in read-only
 mode, embedding their value within a template string, surrounding their name with the angular braces `<` and `>`.
 
-For each file we can get the list of targets available using the *targets* command.
+For each file, we can get the list of targets available using the *targets* command.
 
 ## A small example
 
@@ -114,7 +114,7 @@ What the list of filters did is explained here below:
 5. prepend the current target string with "Christmas Vactions "
 6. rewrite the current target using the template "&lt;name&gt; #&lt;count&gt;"
    (the placeholders will be replaced by their respective values)
-7. format the last number as two digits number, prepending as much zeroes
+7. format the last number as two digits number, prepending as many zeroes
    as needed.
 
 Here below how the filename `image_20191224081015.jpg` evolved with every step:
@@ -144,9 +144,9 @@ A full list of them might be helpful to understand how to correctly apply the se
 <dt>dry-run (-d)</dt>
 <dd>This goes a step ahead simulating the renaming process and a symbol in the starting column quickly
   resume when:
-  - the renaming raises some error because of a filename conflict `[E]`;
-  - didn't affected the file in any way `[X]`;
-  - all the filter are succesfully applied and the file will be renamed without errors `[V]`.</dd>
+  - the renaming raises some errors because of a filename conflict `[E]`;
+  - didn't affect the file in any way `[X]`;
+  - all the filters are successfully applied and the file will be renamed without errors `[V]`.</dd>
 
 <dt>apply</dt>
 <dd>This is the operation that performs the real renaming, in case of a conflict the file is simply skipped
@@ -177,23 +177,23 @@ display only the full list.</dd>
 <dd>This operation goes in details displaying the list of instructions of a single macro.</dd>
 
 <dt>--targets</dt>
-<dd>For each file it prints the list of targets that can be reused inside the template or within those filter which
+<dd>For each file it prints the list of targets that can be reused inside the template or within those filters that
 require them to complete their task. They are printed in two lines: the read-only targets prefixed by a minus symbol
 `[-]` and the read-and-write prefixed by a plus symbol `[+]`. The only difference between these two types of targets
-remarks that the former, although transformed by the filters, won't be transfered to the phyisical file itself. So for
-example we can alter the *size* target but the filesize won't never be affected.
+remarks that the former, although transformed by the filters, won't be transferred to the physical file itself. So, for
+example, we can alter the *size* target but the file size will never be affected.
 </dd>
 
 </dl>
 
 ### List of Filters
 
-Logically filters are split in four different areas, depending how the target to operate on is interpreted by the filter
+Logically filters are split into four different areas, depending on how the target to operate on is interpreted by the filter
 itself:
 - some of them consider a string just a list of words;
 - others interact with only numbers or occurrences;
-- it might be a collection of substrings created with a regular expressions;
-- last but not least a miscellanea group of filters that might have different use case.
+- it might be a collection of substrings created with a regular expression;
+- last but not least a miscellanea group of filters that might have different use cases.
 
 #### Word filters
 
@@ -201,7 +201,8 @@ itself:
 
 <dt>--append-as-word-to TEXT,TARGET</dt>
 <dd>Append the TEXT to TARGET as a word
-<code>
+
+```
 input: images/image 20191224081015.jpeg
 
 filter params:
@@ -209,12 +210,12 @@ filter params:
   TARGET: folder
 
 output: images summer/image 20191224081015.jpeg
-</code>
 </dd>
 
 <dt>--append-word-from NTH,TARGET</dt>
 <dd>Append the NTH word from TARGET to the current target
-<code>
+
+```
 input: summer images/image 20191224081015.jpeg
 
 filter params:
@@ -222,12 +223,13 @@ filter params:
   TARGET: folder
 
 output: summer/image 20191224081015 summer.jpeg
-</code>
+```
 </dd>
 
 <dt>--append-word-to NTH,TARGET</dt>
 <dd>Append the NTH word from the current target to the destination TARGET
-<code>
+
+```
 input: summer/image 20191224081015.jpeg
 
 filter params:
@@ -235,12 +237,13 @@ filter params:
   TARGET: folder
 
 output: summer image/image 20191224081015.jpeg
-</code>
+```
 </dd>
 
 <dt>--append-to-word NTH,TEXT</dt>
 <dd>Append the given TEXT to the NTH word in the current target
-<code>
+
+```
 input: summer/image 20191224081015.jpeg
 
 filter params:
@@ -248,30 +251,32 @@ filter params:
   TEXT: -outdoor
 
 output: summer/image-outdoor 20191224081015.jpeg
-</code>
+```
 </dd>
 
 <dt>--capitalize</dt>
 <dd>Capitalize each word in the current target
-<code>
+
+```
 input: Summer/IMAGE AQUAPARK 20191224081015.jpeg
 
 filter params:
 
 output: Summer/Image Aquapark 20191224081015.jpeg
-</code>
+```
 </dd>
 
 <dt>--capitalize-word NTH</dt>
 <dd>Capitalize the NTH word in the current target
-<code>
+
+```
 input: summer/image aquapark 20191224081015.jpeg
 
 filter params:
   NTH: 2
 
 output: summer/image Aquapark 20191224081015.jpeg
-</code>
+```
 </dd>
 
 <dt>--copy-word NTH1,NTH2</dt>
