@@ -225,7 +225,7 @@ output: images/aquapark image 20191224081015.jpeg
 <dt>--set-when REGEX,TEXT[,TARGET]</dt>
 <dd>Set the current or given TARGET to TEXT when REGEX is matched</dd>
 
-#### Occurrence filters
+## Occurrence filters
 
 <dt>--copy-occurrence-to NTH,REGEX,TARGET</dt>
 <dd>Copy the NTH occurrence of REGEX to TARGET</dd>
