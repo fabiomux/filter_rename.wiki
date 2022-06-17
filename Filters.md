@@ -1,0 +1,305 @@
+Logically filters are split into four different areas, depending on how the target to operate on is interpreted by the filter
+itself:
+- some of them consider a string just a list of words;
+- others interact with only numbers or occurrences;
+- it might be a collection of substrings created with a regular expression;
+- last but not least a miscellanea group of filters that might have different use cases.
+
+## Word filters
+
+<dl>
+
+<dt>--append-as-word-to TEXT,TARGET</dt>
+<dd>Append the TEXT to TARGET as a word
+
+    input: images/image 20191224081015.jpeg
+    
+    params:
+      TEXT: summer
+      TARGET: folder
+     
+    output: images summer/image 20191224081015.jpeg
+</dd>
+
+<dt>--append-word-from NTH,TARGET</dt>
+<dd>Append the NTH word from TARGET to the current target
+
+```
+input: summer images/image 20191224081015.jpeg
+
+params:
+  NTH: 1
+  TARGET: folder
+
+output: summer images/image 20191224081015 summer.jpeg
+```
+</dd>
+
+<dt>--append-word-to NTH,TARGET</dt>
+<dd>Append the NTH word from the current target to the destination TARGET
+
+```
+input: summer/image 20191224081015.jpeg
+
+params:
+  NTH: 1
+  TARGET: folder
+
+output: summer image/image 20191224081015.jpeg
+```
+</dd>
+
+<dt>--append-to-word NTH,TEXT</dt>
+<dd>Append the given TEXT to the NTH word in the current target
+
+```
+input: summer/image 20191224081015.jpeg
+
+params:
+  NTH: 1
+  TEXT: -outdoor
+
+output: summer/image-outdoor 20191224081015.jpeg
+```
+</dd>
+
+<dt>--capitalize</dt>
+<dd>Capitalize each word in the current target
+
+```
+input: Summer/IMAGE AQUAPARK 20191224081015.jpeg
+
+params:
+
+output: Summer/Image Aquapark 20191224081015.jpeg
+```
+</dd>
+
+<dt>--capitalize-word NTH</dt>
+<dd>Capitalize the NTH word in the current target
+
+```
+input: summer/image aquapark 20191224081015.jpeg
+
+params:
+  NTH: 2
+
+output: summer/image Aquapark 20191224081015.jpeg
+```
+</dd>
+
+<dt>--copy-word NTH1,NTH2</dt>
+<dd>Copy the NTH1 word to the NTH2 place
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH1: 1
+  NTH2: 3
+
+output: images/image aquapark image 20191224081015.jpeg
+```
+</dd>
+
+<dt>--delete-word NTH</dt>
+<dd>Remove the NTH word
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH: 1
+
+output: images/aquapark image 20191224081015.jpeg
+```
+
+</dd>
+
+<dt>--insert-after-word NTH,WORD</dt>
+<dd>Insert the WORD after the NTH word</dd>
+
+<dt>--insert-before-word NTH,WORD</dt>
+<dd>Insert the WORD after the NTH word</dd>
+
+<dt>--join-words NTH1,NTH2</dt>
+<dd>Join the words from NTH1 to NTH2</dd>
+
+<dt>--lowercase</dt>
+<dd>Lowercase each word</dd>
+
+<dt>--lowercase-word NTH</dt>
+<dd>Lowercase the NTH word</dd>
+
+<dt>--move-word NTH1,NTH2</dt>
+<dd>Move the NTH1 word to the NTH2 place</dd>
+
+<dt>--move-word-to NTH,TARGET</dt>
+<dd>Move the NTH word to TARGET</dd>
+
+<dt>--prepend-to-word NTH,TEXT</dt>
+<dd>Prepend the TEXT to the NTH word</dd>
+
+<dt>--prepend-word-from NTH,TARGET</dt>
+<dd>Prepend the NTH word from TARGET to the current target</dd>
+
+<dt>--replace-word NTH,TEXT</dt>
+<dd>Replace the NTH word with TEXT</dd>
+
+<dt>--split-word NTH,REGEX</dt>
+<dd>Split the NTH word using a REGEX with capturing groups</dd>
+
+<dt>--swap-word NTH1,NTH2</dt>
+<dd>Swap the NTH1 word with the NTH2</dd>
+
+<dt>--uppercase</dt>
+<dd>Uppercase each word</dd>
+
+<dt>--uppercase-word NTH</dt>
+<dd>Uppercase the NTH word</dd>
+
+<dt>--wrap-words NTH1,NTH2,SEPARATOR1,SEPARATOR2</dt>
+<dd>Wrap the words between the NTH1 and the NTH2 with SEPARATOR1 and SEPARATOR2</dd>
+
+</dl>
+
+## Number filters
+
+<dl>
+
+<dt>--add-number NTH,NUM</dt>
+<dd>Add NUM to the NTH number</dd>
+
+<dt>--add-number-from NTH;TARGET</dt>
+<dd>Add the number from TARGET to the NTH</dd>
+
+<dt>--append-number-to NTH,TARGET</dt>
+<dd>Append the NTH number to TARGET</dd>
+
+<dt>--append-to-number NTH,TEXT</dt>
+<dd>Append the TEXT to the NTH number</dd>
+
+<dt>--copy-number-to NTH,TARGET</dt>
+<dd>Move the NTH number to TARGET</dd>
+
+<dt>--delete-number NTH</dt>
+<dd>Remove the NTH number</dd>
+
+<dt>--format-number NTH,LENGTH</dt>
+<dd>Format the NTH number adding leading zeroes to have LENGTH</dd>
+
+<dt>--move-number-to NTH,TARGET</dt>
+<dd>Move the NTH number to TARGET</dd>
+
+<dt>--multiply-number NTH,NUM</dt>
+<dd>Multiply the NTH number with NUM</dd>
+
+<dt>--prepend-to-number NTH,TEXT</dt>
+<dd>Prepend the TEXT to the NTH number</dd>
+
+<dt>--replace-number NTH,NUMBER</dt>
+<dd>Replace the NTH number with NUMBER</dd>
+
+<dt>--swap-number NTH1,NTH2</dt>
+<dd>Swap the NTH1 number with the NTH2</dd>
+
+</dl>
+
+## Regexp filters
+
+<dt>--copy-to REGEX,TARGET</dt>
+<dd>Copy the text selected by REGEX to TARGET or a numbered TARGET_n</dd>
+
+<dt>--delete REGEX</dt>
+<dd>Remove the text matching REGEX</dd>
+
+<dt>--move-to REGEX,TARGET</dt>
+<dd>Move the text selected by REGEX to TARGET or TARGET_n</dd>
+
+<dt>--replace REGEX,REPLACE</dt>
+<dd>Replace the text matching REGEX with REPLACE</dd>
+
+<dt>--replace-from REGEX,TARGET</dt>
+<dd>Replace the REGEX matching text with the TARGET content</dd>
+
+<dt>--set-when REGEX,TEXT[,TARGET]</dt>
+<dd>Set the current or given TARGET to TEXT when REGEX is matched</dd>
+
+#### Occurrence filters
+
+<dt>--copy-occurrence-to NTH,REGEX,TARGET</dt>
+<dd>Copy the NTH occurrence of REGEX to TARGET</dd>
+
+<dt>--delete-occurrence NTH,REGEXP</dt>
+<dd>Delete the NTH occurrence of REGEXP</dd>
+
+<dt>--move-occurrence-to NTH,REGEX,TARGET</dt>
+<dd>Move the NTH occurrence of REGEX to TARGET overwriting it</dd>
+
+<dt>--replace-occurrence NTH,REGEXP,TEXT</dt>
+<dd>Replace the NTH occurrence of REGEXP with TEXT</dd>
+
+## Miscellanea filters
+
+<dl>
+<dt>--macro MACRO1,[MACRO2,...]</dt>
+<dd>Apply the MACRO</dd>
+
+<dt>--append TEXT</dt>
+<dd>Append the TEXT to the current target</dd>
+
+<dt>--append-from TARGET</dt>
+<dd>Append the text from TARGET</dd>
+
+<dt>--append-to TEXT,TARGET</dt>
+<dd>Append the TEXT to TARGET</dd>
+
+<dt>--config PARAM:VALUE[,PARAMS2:VALUE2,...]</dt>
+<dd>Set config PARAM to VALUE</dd>
+
+<dt>--copy-from TARGET</dt>
+<dd>Copy the text from TARGET</dd>
+
+<dt>--left-justify N,CHAR</dt>
+<dd>Add enough CHAR(s) to the right side to have a N-length string</dd>
+
+<dt>--prepend TEXT</dt>
+<dd>Prepend the current target with TEXT</dd>
+
+<dt>--prepend-from TARGET</dt>
+<dd>Prepend the current target with the text from TARGET</dd>
+
+<dt>--replace-date FORMATSRC,FORMATDEST[,LANG]</dt>
+<dd>Replace a date from FORMATSRC to FORMATDEST (placeholders: &lt;lt;m&gt;, &lt;lt;B&gt;, &lt;lt;b&gt;, &lt;lt;Y&gt;, &lt;lt;d&gt;)</dd>
+
+<dt>--reverse</dt>
+<dd>Reverse the string</dd>
+
+<dt>--right-justify N,CHAR</dt>
+<dd>Apply enough CHAR(s) to the left side to have a N-length string</dd>
+
+<dt>--select name|ext|folder|...</dt>
+<dd>Select the target where apply further transformations</dd>
+
+<dt>--set TEXT[,TARGET]</dt>
+<dd>Set the current or an optional TARGET with TEXT</dd>
+
+<dt>--spacify CHAR1,CHAR2,...</dt>
+<dd>Replace CHAR with a space</dd>
+
+<dt>--squeeze CHAR</dt>
+<dd>Squeeze consecutive CHARS in only one</dd>
+
+<dt>--template TEMPLATE</dt>
+<dd>Replace the <placeholders> in TEMPLATE with the relative targets</dd>
+
+<dt>--translate-words GROUP,SUBGRPS,SUBGRPD</dt>
+<dd>Replace words in GROUP from SUBGRPS to SUBGRPD</dd>
+
+<dt>--trim</dt>
+<dd>Remove trailing spaces</dd>
+
+<dt>--wrap REGEX,SEPARATOR1,SEPARATOR2</dt>
+<dd>Wrap the text matching REGEX with SEPARATOR1 and SEPARATOR2</dd>
+
+
