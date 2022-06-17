@@ -202,12 +202,12 @@ itself:
 <dt>--append-as-word-to TEXT,TARGET</dt>
 <dd>Append the TEXT to TARGET as a word
 
-
     input: images/image 20191224081015.jpeg
     
-    filter params:
+    params:
       TEXT: summer
       TARGET: folder
+     
     output: images summer/image 20191224081015.jpeg
 </dd>
 
@@ -217,11 +217,11 @@ itself:
 ```
 input: summer images/image 20191224081015.jpeg
 
-filter params:
+params:
   NTH: 1
   TARGET: folder
 
-output: summer/image 20191224081015 summer.jpeg
+output: summer images/image 20191224081015 summer.jpeg
 ```
 </dd>
 
@@ -231,7 +231,7 @@ output: summer/image 20191224081015 summer.jpeg
 ```
 input: summer/image 20191224081015.jpeg
 
-filter params:
+params:
   NTH: 1
   TARGET: folder
 
@@ -245,7 +245,7 @@ output: summer image/image 20191224081015.jpeg
 ```
 input: summer/image 20191224081015.jpeg
 
-filter params:
+params:
   NTH: 1
   TEXT: -outdoor
 
@@ -259,7 +259,7 @@ output: summer/image-outdoor 20191224081015.jpeg
 ```
 input: Summer/IMAGE AQUAPARK 20191224081015.jpeg
 
-filter params:
+params:
 
 output: Summer/Image Aquapark 20191224081015.jpeg
 ```
@@ -271,7 +271,7 @@ output: Summer/Image Aquapark 20191224081015.jpeg
 ```
 input: summer/image aquapark 20191224081015.jpeg
 
-filter params:
+params:
   NTH: 2
 
 output: summer/image Aquapark 20191224081015.jpeg
@@ -279,10 +279,32 @@ output: summer/image Aquapark 20191224081015.jpeg
 </dd>
 
 <dt>--copy-word NTH1,NTH2</dt>
-<dd>Copy the NTH1 word to the NTH2 place</dd>
+<dd>Copy the NTH1 word to the NTH2 place
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH1: 1
+  NTH2: 3
+
+output: images/image aquapark image 20191224081015.jpeg
+```
+</dd>
 
 <dt>--delete-word NTH</dt>
-<dd>Remove the NTH word</dd>
+<dd>Remove the NTH word
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH: 1
+
+output: images/aquapark image 20191224081015.jpeg
+```
+
+</dd>
 
 <dt>--insert-after-word NTH,WORD</dt>
 <dd>Insert the WORD after the NTH word</dd>
