@@ -117,25 +117,105 @@ output: images/aquapark image 20191224081015.jpeg
 </dd>
 
 <dt>--insert-after-word NTH,WORD</dt>
-<dd>Insert the WORD after the NTH word</dd>
+<dd>Insert the WORD after the NTH word
+
+```
+input: images/image aquapark 20191224081015.jpeg
+
+params:
+  NTH: 1
+  WORD: summer
+
+output: images/image aquapark summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--insert-before-word NTH,WORD</dt>
-<dd>Insert the WORD after the NTH word</dd>
+<dd>Insert the WORD after the NTH word
 
-<dt>--join-words NTH1,NTH2</dt>
-<dd>Join the words from NTH1 to NTH2</dd>
+```
+input: images/summer 20191224081015.jpeg
+
+params:
+  NTH: 1
+  WORD: aquapark
+
+output: images/aquapark summer 20191224081015.jpeg
+```
+</dd>
+
+<dt>--join-words NTH1,NTH2,NTH3</dt>
+<dd>Join the words NTH1 and NTH2 and replace NTH3 with it
+
+```
+input: images/aquapark summer 20191224081015.jpeg
+
+params:
+  NTH1: 1
+  NTH2: 2
+  NTH3: 2
+
+output: images/aquaparksummer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--lowercase</dt>
-<dd>Lowercase each word</dd>
+<dd>Lowercase each word
+
+```
+input: images/AQUAPARK SUMMER 20191224081015.jpeg
+
+params:
+
+output: images/aquapark summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--lowercase-word NTH</dt>
-<dd>Lowercase the NTH word</dd>
+<dd>Lowercase the NTH word
+
+```
+input: images/AQUAPARK SUMMER 20191224081015.jpeg
+
+params:
+  NTH: 2
+
+output: images/AQUAPARK summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--move-word NTH1,NTH2</dt>
-<dd>Move the NTH1 word to the NTH2 place</dd>
+<dd>Move the NTH1 word to the NTH2 place
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH1: 1
+  NTH2: 3
+
+output: images/aquapark image 20191224081015.jpeg
+```
+</dd>
 
 <dt>--move-word-to NTH,TARGET</dt>
-<dd>Move the NTH word to TARGET</dd>
+<dd>Move the NTH word to TARGET
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+targets:
+  tmp: 
+
+params:
+  NTH: 1
+  TARGET: tmp
+
+output: images/aquapark summer 20191224081015.jpeg
+
+targets:
+  tmp: image
+```
+</dd>
 
 <dt>--prepend-to-word NTH,TEXT</dt>
 <dd>Prepend the TEXT to the NTH word</dd>
@@ -207,6 +287,8 @@ output: images/aquapark image 20191224081015.jpeg
 
 ## Regexp filters
 
+<dl>
+
 <dt>--copy-to REGEX,TARGET</dt>
 <dd>Copy the text selected by REGEX to TARGET or a numbered TARGET_n</dd>
 
@@ -225,7 +307,11 @@ output: images/aquapark image 20191224081015.jpeg
 <dt>--set-when REGEX,TEXT[,TARGET]</dt>
 <dd>Set the current or given TARGET to TEXT when REGEX is matched</dd>
 
+</dl>
+
 ## Occurrence filters
+
+<dl>
 
 <dt>--copy-occurrence-to NTH,REGEX,TARGET</dt>
 <dd>Copy the NTH occurrence of REGEX to TARGET</dd>
@@ -239,9 +325,12 @@ output: images/aquapark image 20191224081015.jpeg
 <dt>--replace-occurrence NTH,REGEXP,TEXT</dt>
 <dd>Replace the NTH occurrence of REGEXP with TEXT</dd>
 
+</dl>
+
 ## Miscellanea filters
 
 <dl>
+
 <dt>--macro MACRO1,[MACRO2,...]</dt>
 <dd>Apply the MACRO</dd>
 
@@ -302,4 +391,4 @@ output: images/aquapark image 20191224081015.jpeg
 <dt>--wrap REGEX,SEPARATOR1,SEPARATOR2</dt>
 <dd>Wrap the text matching REGEX with SEPARATOR1 and SEPARATOR2</dd>
 
-
+</dl>
