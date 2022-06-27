@@ -211,35 +211,124 @@ params:
   TARGET: tmp
 
 output: images/aquapark summer 20191224081015.jpeg
-
 targets:
   tmp: image
 ```
 </dd>
 
 <dt>--prepend-to-word NTH,TEXT</dt>
-<dd>Prepend the TEXT to the NTH word</dd>
+<dd>Prepend the TEXT to the NTH word
+
+```
+input: images/aquapark summer 20191224081015.jpeg
+
+params:
+  NTH: 2
+  TEXT: early-
+
+output: images/aquapark early-summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--prepend-word-from NTH,TARGET</dt>
-<dd>Prepend the NTH word from TARGET to the current target</dd>
+<dd>Prepend the NTH word with the content of TARGET
+
+```
+input: images/aquapark summer 20191224081015.jpeg
+targets:
+  tmp: early
+
+params:
+  NTH: 2
+  TARGET: tmp
+
+output: images/early aquapark summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--replace-word NTH,TEXT</dt>
-<dd>Replace the NTH word with TEXT</dd>
+<dd>Replace the NTH word with TEXT
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+targets:
+  tmp: early
+
+params:
+  NTH: 1
+  TEXT: travel to
+
+output: images/travel to aquapark summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--split-word NTH,REGEX</dt>
-<dd>Split the NTH word using a REGEX with capturing groups</dd>
+<dd>Split the NTH word using a REGEX with capturing groups
+
+```
+input: images/image aquaparksummer 20191224081015.jpeg
+
+params:
+  NTH: 2
+  REGEX: "(a.*k)(s.*)"
+
+output: images/image aquapark summer 20191224081015.jpeg
+```
+</dd>
 
 <dt>--swap-word NTH1,NTH2</dt>
-<dd>Swap the NTH1 word with the NTH2</dd>
+<dd>Swap the NTH1 word with the NTH2
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH1: 1
+  NTH2: 3
+
+output: images/summer aquapark image 20191224081015.jpeg
+```
+</dd>
 
 <dt>--uppercase</dt>
-<dd>Uppercase each word</dd>
+<dd>Uppercase each word
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+
+output: images/IMAGE AQUAPARK SUMMER 20191224081015.jpeg
+```
+</dd>
 
 <dt>--uppercase-word NTH</dt>
-<dd>Uppercase the NTH word</dd>
+<dd>Uppercase the NTH word
 
-<dt>--wrap-words NTH1,NTH2,SEPARATOR1,SEPARATOR2</dt>
-<dd>Wrap the words between the NTH1 and the NTH2 with SEPARATOR1 and SEPARATOR2</dd>
+```
+input: images/image aquaparksummer 20191224081015.jpeg
+
+params:
+  NTH: 2
+
+output: images/image AQUAPARK summer 20191224081015.jpeg
+```
+</dd>
+
+<dt>--wrap-words NTH,SEPARATOR1,SEPARATOR2</dt>
+<dd>Wrap the NTH words with SEPARATOR1 and SEPARATOR2
+
+```
+input: images/image aquapark summer 20191224081015.jpeg
+
+params:
+  NTH: 3
+  SEPARATOR1: (
+  SEPARATOR2: )
+
+output: images/image aquapark (summer) 20191224081015.jpeg
+```
+</dd>
 
 </dl>
 
