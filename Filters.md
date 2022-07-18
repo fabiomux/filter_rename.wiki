@@ -337,25 +337,96 @@ output: images/image aquapark (summer) 20191224081015.jpeg
 <dl>
 
 <dt>--add-number NTH,NUM</dt>
-<dd>Add NUM to the NTH number</dd>
+<dd>Add NUM to the NTH number
+
+```
+input: images/aquapark summer 2022 #10.jpeg
+
+params:
+  NTH: 2
+  NUM: 15
+
+output: images/aquapark summer 2022 #25.jpeg
+```
+</dd>
 
 <dt>--add-number-from NTH;TARGET</dt>
-<dd>Add the number from TARGET to the NTH</dd>
+<dd>Add the number from TARGET to the NTH
+
+```
+input: images/aquapark summer 2022 #10.jpeg
+targets
+  tmp: 22
+
+params:
+  NTH: 2
+  TARGET: tmp 
+
+output: images/aquapark summer 2022 #32.jpeg
+```
+</dd>
 
 <dt>--append-number-to NTH,TARGET</dt>
-<dd>Append the NTH number to TARGET</dd>
+<dd>Append the NTH number to TARGET
+
+```
+input: images/aquapark summer 2022 #10.jpeg
+targets
+  tmp: 
+
+params:
+  NTH: 2
+  TARGET: tmp
+
+output: images/aquapark summer 2022 #10.jpeg
+targets:
+  tmp: 10
+```
+</dd>
 
 <dt>--append-to-number NTH,TEXT</dt>
-<dd>Append the TEXT to the NTH number</dd>
+<dd>Append the TEXT to the NTH number
+
+```
+input: images/aquapark summer 2022 #10.jpeg
+
+params:
+  NTH: 1
+  TEXT: -1
+
+output: images/aquapark summer 2022 #10-1.jpeg
+```
+</dd>
 
 <dt>--copy-number-to NTH,TARGET</dt>
-<dd>Move the NTH number to TARGET</dd>
+<dd>Copy the NTH number to TARGET</dd>
 
 <dt>--delete-number NTH</dt>
-<dd>Remove the NTH number</dd>
+<dd>Remove the NTH number
+
+```
+input: images/aquapark summer 2022 #10.jpeg
+
+params:
+  NTH: 1
+
+output: images/aquapark summer 2022 #.jpeg
+```
+</dd>
 
 <dt>--format-number NTH,LENGTH</dt>
-<dd>Format the NTH number adding leading zeroes to have LENGTH</dd>
+<dd>Format the NTH number adding leading zeroes to have LENGTH
+
+```
+input: images/aquapark summer 2022 #10.jpeg
+
+params:
+  NTH: 1
+  LENGTH: 4
+
+output: images/aquapark summer 2022 #0010.jpeg
+```
+</dd>
 
 <dt>--move-number-to NTH,TARGET</dt>
 <dd>Move the NTH number to TARGET</dd>
